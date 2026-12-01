@@ -24,11 +24,30 @@ st.set_page_config(
     layout="wide",
 )
 
+# 1. Log every new visitor session (IST timestamp + traffic source)
 if "visit_logged" not in st.session_state:
     st.session_state.visit_logged = True
     ist_now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %I:%M:%S %p IST")
     source = st.query_params.get("source", "human_visitor")
     print(f"[VISITOR LOG] Source={source} | Time={ist_now}", flush=True)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cached_resolve_location(query: str) -> dict:
+    """Caches city-to-coordinate lookups for 1 hour."""
+    # 2. Log searched city names
+    ist_now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%I:%M:%S %p IST")
+    print(f"[SEARCH LOG] City='{query.strip()}' | Time={ist_now}", flush=True)
+    return resolve_location(query.strip())
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cached_resolve_coordinates(lat: float, lon: float) -> dict:
+    """Caches reverse-geocoded place names for 1 hour."""
+    # 3. Log map click coordinates
+    ist_now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%I:%M:%S %p IST")
+    print(f"[MAP CLICK LOG] Lat={round(lat, 5)}, Lon={round(lon, 5)} | Time={ist_now}", flush=True)
+    return resolve_coordinates(round(lat, 5), round(lon, 5))
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
