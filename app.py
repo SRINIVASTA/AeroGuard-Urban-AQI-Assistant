@@ -24,6 +24,12 @@ st.set_page_config(
     layout="wide",
 )
 
+if "visit_logged" not in st.session_state:
+    st.session_state.visit_logged = True
+    ist_now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %I:%M:%S %p IST")
+    source = st.query_params.get("source", "human_visitor")
+    print(f"[VISITOR LOG] Source={source} | Time={ist_now}", flush=True)
+
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def _cached_resolve_location(query: str) -> dict:
