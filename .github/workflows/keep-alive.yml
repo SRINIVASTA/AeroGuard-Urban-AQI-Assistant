@@ -8,56 +8,69 @@ on:
 jobs:
   wake-streamlit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
 
-      - name: Install Playwright & Browsers
-        run: |
-          npm init -y
-          npm install playwright
-          npx playwright install chromium --with-deps
-          
-      - name: Execute Stealth Wake Script
+      - name: Install Playwright (No Browser Download Needed)
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm install playwright
+
+      - name: Wake Streamlit App
         env:
           STREAMLIT_URL: ${{ secrets.STREAMLIT_APP_URL }}
         run: |
           node -e '
             const { chromium } = require("playwright");
             (async () => {
-              const browser = await chromium.launch({ 
-                headless: true,
-                args: ["--disable-blink-features=AutomationControlled"] 
-              });
-              
-              const context = await browser.newContext({
-                userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-              });
-              
-              const page = await context.newPage();
-              
-              try {
-                console.log("Navigating to secure endpoint...");
-                // Bypassed networkidle block, increased cold start buffer to 2 minutes
-                await page.goto(process.env.STREAMLIT_URL, { waitUntil: "domcontentloaded", timeout: 120000 });
-                await page.waitForTimeout(5000);
+              const targetUrl = process.env.STREAMLIT_URL || "https://streamlit.app";
+              if (!targetUrl.startsWith("http")) {
+                throw new Error("Invalid STREAMLIT_APP_URL secret: must start with https://");
+              }
 
-                const wakeBtn = page.getByRole("button", { name: /(get this app back up|wake up)/i });
-                if (await wakeBtn.isVisible()) {
-                  console.log("App state: Sleeping. Dispatched wake-up click event...");
-                  await wakeBtn.click();
-                  await page.waitForTimeout(20000);
-                  console.log("App signaling successfully restored.");
-                } else {
-                  console.log("App state: Already active or protected by verification wall.");
+              // Uses Google Chrome pre-installed on GitHub Actions ubuntu-latest
+              const browser = await chromium.launch({
+                channel: "chrome",
+                headless: true,
+                args: ["--disable-blink-features=AutomationControlled"]
+              });
+
+              const context = await browser.newContext({
+                userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+              });
+
+              const page = await context.newPage();
+
+              try {
+                console.log("Navigating to:", targetUrl);
+                await page.goto(targetUrl, { waitUntil: "commit", timeout: 60000 });
+                await page.waitForTimeout(10000);
+
+                // Check main page and all iframes for the Streamlit wake-up button
+                const frames = [page, ...page.frames()];
+                let clicked = false;
+
+                for (const frame of frames) {
+                  const wakeBtn = frame.getByRole("button", { name: /(get this app back up|wake up)/i });
+                  if (await wakeBtn.isVisible().catch(() => false)) {
+                    console.log("App is sleeping. Clicking wake-up button...");
+                    await wakeBtn.click();
+                    clicked = true;
+                    await page.waitForTimeout(25000);
+                    console.log("Wake-up signal sent successfully.");
+                    break;
+                  }
+                }
+
+                if (!clicked) {
+                  console.log("App is already awake (no wake-up button found).");
                 }
               } catch (error) {
-                console.error("Execution layer error:", error.message);
+                console.error("Error waking Streamlit app:", error.message);
                 process.exit(1);
               } finally {
                 await browser.close();
