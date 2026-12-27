@@ -299,7 +299,8 @@ def build_aqi_certificate(
     # 6. PRELIMINARY SCREENING ADVISORY & DATA DISCLAIMER
     _draw_section_title(pdf, f"6. AI SCREENING ADVISORY ({persona.upper()}) & DISCLAIMER")
     pdf.set_font("Helvetica", "", 7.8)
-    clean_adv = " ".join(_sanitize_latin1(advisory_text).split())
+    clean_body = advisory_text.split("\n\n*")[0]
+    clean_adv = " ".join(_sanitize_latin1(clean_body).split())
     if len(clean_adv) > 530:
         clean_adv = clean_adv[:527].rsplit(" ", 1)[0] + "..."
     pdf.multi_cell(186, 3.8, clean_adv)
@@ -318,5 +319,4 @@ def build_aqi_certificate(
         ),
         align="C",
     )
-
     return bytes(pdf.output())
