@@ -300,9 +300,9 @@ def build_aqi_certificate(
     _draw_section_title(pdf, f"6. AI SCREENING ADVISORY ({persona.upper()}) & DISCLAIMER")
     pdf.set_font("Helvetica", "", 7.8)
     clean_adv = " ".join(_sanitize_latin1(advisory_text).split())
-    if len(clean_adv) > 460:
-        clean_adv = clean_adv[:457].rsplit(" ", 1)[0] + "..."
-    pdf.multi_cell(186, 4.0, clean_adv)
+    if len(clean_adv) > 530:
+        clean_adv = clean_adv[:527].rsplit(" ", 1)[0] + "..."
+    pdf.multi_cell(186, 3.8, clean_adv)
 
     # Bottom Footer Bar (Strictly Single Page)
     pdf.set_y(284)
