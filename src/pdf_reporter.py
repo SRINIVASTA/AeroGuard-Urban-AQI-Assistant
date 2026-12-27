@@ -121,6 +121,7 @@ def build_aqi_certificate(
     dispersion: Dict[str, str],
     advisory_text: str,
     persona: str,
+    client_name: Optional[str] = None,  # <-- ADD THIS LINE
 ) -> bytes:
     """Builds a single-page Enterprise Satellite Air Quality & Dispersion Report PDF."""
     pdf = FPDF(orientation="P", unit="mm", format="A4")
@@ -185,6 +186,11 @@ def build_aqi_certificate(
     _draw_table_row(
         pdf,
         ("Resolved Locality:", location["name"][:30], "Target Persona:", persona[:28]),
+        w_meta,
+    )
+    _draw_table_row(
+        pdf,
+        ("Prepared For:", (client_name or "Public Screening")[:30], "Compliance Standard:", "CPCB / SPCB NAAQS"),
         w_meta,
     )
 
