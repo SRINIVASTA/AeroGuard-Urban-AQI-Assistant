@@ -96,6 +96,12 @@ st.caption(
     "Click Anywhere on the Global Map, Search Any City, or Enter Exact Coordinates for Live Copernicus CAMS Telemetry & AI Advisories"
 )
 
+st.info(
+    "🏢 **Need automated daily compliance PDFs for your factory or construction site?** "
+    "Get scheduled 8:00 AM IST email reports, multi-site monitoring, and custom company logos. "
+    "[Request AeroGuard Enterprise Access →](https://forms.gle/WoRj89wKQfdAgi7WA)"
+)
+
 with st.sidebar:
     st.header("🌍 Live Global Target")
     search_mode = st.radio(
