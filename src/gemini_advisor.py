@@ -20,15 +20,28 @@ def generate_persona_advisory(
             from google import genai  # pylint: disable=import-outside-toplevel
 
             client = genai.Client(api_key=resolved_key)
+
+            # <-- NEW: Tailor prompt framing when Industrial EHS persona is selected
+            if persona == "Industrial EHS / Compliance":
+                persona_instruction = (
+                    "Provide a crisp, audit-ready 3-bullet operational compliance advisory for an Industrial EHS Manager "
+                    "or Pollution Control Board (CPCB/SPCB) officer. Focus on CPCB NAAQS thresholds, fugitive dust/emission "
+                    "suppression during stagnation, and an Environment Management Department (EMD) log entry."
+                )
+            else:
+                persona_instruction = (
+                    f"Provide a crisp, actionable 3-bullet advisory tailored strictly to a '{persona}'. "
+                    f"Include specific timing, protective gear/filtration, and exposure thresholds."
+                )
+
             prompt = (
-                f"You are AeroGuard, an Urban Air Quality & Public Health AI Assistant.\n"
+                f"You are AeroGuard, an Urban Air Quality & Environmental Intelligence AI Assistant.\n"
                 f"City: {city_name}\n"
                 f"CPCB AQI: {aqi_report['aqi']} ({aqi_report['category']})\n"
                 f"Dominant Pollutant: {aqi_report['dominant_pollutant']}\n"
                 f"Atmospheric Dispersion: {dispersion['dispersion_status']} - {dispersion['dispersion_summary']}\n"
                 f"Target Persona: {persona}\n\n"
-                f"Provide a crisp, actionable 3-bullet advisory tailored strictly to a '{persona}'. "
-                f"Include specific timing, protective gear/filtration, and exposure thresholds. Keep under 120 words."
+                f"{persona_instruction} Keep under 120 words."
             )
 
             candidate_models = [
@@ -94,6 +107,12 @@ def generate_persona_advisory(
             f"- **Hotspot Control:** Dominant pollutant **{dom}** under **{dispersion['dispersion_status']}**.\n"
             f"- **Mitigation Action:** Deploy anti-smog water sprinklers along high-traffic corridors and audit construction dust.\n"
             f"- **Public Alerting:** Issue ward-level advisory notices if AQI trends above 200."
+        ),
+        # <-- NEW: 5th B2B Persona Fallback
+        "Industrial EHS / Compliance": (
+            f"- **CPCB / SPCB Thresholds:** Site AQI is **{aqi_val} ({aqi_report['category']})** driven by **{dom}**. Verify continuous stack and ambient boundary monitors against NAAQS 24-hr norms.\n"
+            f"- **Fugitive Emission Control:** Under **{dispersion['dispersion_status']}**, activate boundary misting cannons, cover raw material stockpiles, and restrict dry bulk handling.\n"
+            f"- **EMD Audit Log:** Recorded satellite-downscaled baseline for {city_name}; archive PDF certificate in daily Environment Management Department register."
         ),
     }
     base_tip = persona_tips.get(persona, persona_tips["General Citizen"])
