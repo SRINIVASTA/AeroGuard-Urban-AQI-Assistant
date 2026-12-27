@@ -126,7 +126,17 @@ def test_deterministic_engine_badge_and_pdf_sanitization():
     assert "Deterministic Rule Engine" in advisory
 
     mock_gemini_adv = "Ozone ($O_3$) peaks at noon.\n\n*✨ Engine: Live Google Gemini (gemini-3.5-flash-lite)*"
-    pdf_bytes = build_aqi_certificate(loc, telemetry, aqi_report, dispersion, mock_gemini_adv, "General Citizen")
+    pdf_bytes = build_aqi_certificate(
+        loc,
+        telemetry,
+        aqi_report,
+        dispersion,
+        mock_gemini_adv,
+        "Industrial EHS / Compliance",
+        client_name="Parawada Pharma SEZ",
+    )
     extracted = _extract_pdf_text_bytes(pdf_bytes)
-    assert b"Live Google Gemini" in extracted
+    assert b"Ozone (O3) peaks at noon." in extracted
+    assert b"Live Google Gemini" not in extracted
     assert b"$O_3$" not in extracted
+    assert b"Parawada Pharma SEZ" in extracted
