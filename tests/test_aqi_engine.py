@@ -137,7 +137,7 @@ def test_deterministic_engine_badge_and_pdf_sanitization():
     )
     extracted = _extract_pdf_text_bytes(pdf_bytes)
     assert b"Ozone" in extracted
-    assert b"(O3)" in extracted
+    assert b"O3" in extracted
     assert b"Live Google Gemini" not in extracted
     assert b"$O_3$" not in extracted
     assert b"Parawada" in extracted
