@@ -97,7 +97,7 @@ st.caption(
 )
 
 st.info(
-    "🏢 **Need automated daily compliance PDFs for your factory, construction site, or any project location? ** "
+    "🏢 **Need automated daily compliance PDFs for your factory, construction site, or any project location?** Get scheduled **8:00 AM IST** email reports with an **8-in-1 geospatial suite** covering Air Quality, Groundwater Feasibility, Solar Potential, Flood Risk, Cyclone Watch, Agriculture Advisory, Minerals Screening, and Carbon Sustainability—complete with **multi-site monitoring**. **Request AeroGuard Enterprise Access →** ** "
     "Get scheduled 8:00 AM IST email reports with an 8-in-1 geospatial suite covering Air Quality, Groundwater Feasibility, Solar Potential, Flood Risk, Cyclone Watch, Agriculture Advisory, Minerals Screening, and Carbon Sustainability—complete with multi-site monitoring."
     "[Request AeroGuard Enterprise Access →](https://forms.gle/WoRj89wKQfdAgi7WA)"
 )
