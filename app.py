@@ -1,6 +1,7 @@
 """AeroGuard Urban Air Quality Assistant - True Click-Anywhere Global Geospatial Console."""
 
 from datetime import datetime
+import hmac
 import os
 from zoneinfo import ZoneInfo
 
@@ -303,67 +304,88 @@ try:
         st.success(advisory_text)
 
         st.subheader("📄 Export & Dispatch Official Certificate")
-        pdf_bytes = _cached_build_pdf(
-            location=location,
-            telemetry=telemetry,
-            aqi_report=aqi_report,
-            dispersion=dispersion,
-            advisory_text=advisory_text,
-            persona=persona,
-        )
-        city_prefix = next(iter(location["name"].split(","))).strip().replace(" ", "_")
-        tz_name = telemetry.get("timezone", "Asia/Kolkata")
-        try:
-            local_now = datetime.now(ZoneInfo(tz_name))
-        except Exception:  # pylint: disable=broad-except
-            local_now = datetime.now(ZoneInfo("Asia/Kolkata"))
-
-        tz_label = (
-            "IST"
-            if tz_name in ("Asia/Kolkata", "Asia/Calcutta")
-            else (telemetry.get("timezone_abbr") or local_now.strftime("%Z"))
-        )
-        display_timestamp = f"{local_now.strftime('%d %b %Y, %I:%M %p')} {tz_label}"
-        file_timestamp = f"{local_now.strftime('%Y-%m-%d_%I-%M-%p')}_{tz_label}"
-        pdf_filename = f"AeroGuard_AQI_{city_prefix}_{file_timestamp}.pdf"
-
-        with st.container(border=True):
-            recipient = st.text_input(
-                "Recipient Email Address (for TLS SMTP Dispatch)",
-                placeholder="citizen@example.com",
+        with st.expander("🔒 Unlock Official Certificate Export & SMTP Dispatch", expanded=False):
+            expected_pass = _get_secret_safe("export", "password")
+            entered_pass = st.text_input(
+                "Enter Export Access Password",
+                type="password",
+                key="certificate_export_pass",
+                placeholder="Enter authorized passcode",
             )
-            btn_col1, btn_col2 = st.columns(2)
-            with btn_col1:
-                st.download_button(
-                    label="⬇️ Download PDF Report",
-                    data=pdf_bytes,
-                    file_name=pdf_filename,
-                    mime="application/pdf",
-                    use_container_width=True,
-                )
-            with btn_col2:
-                send_clicked = st.button("📧 Email PDF Report", use_container_width=True)
 
-            if send_clicked:
-                if not recipient.strip():
-                    st.warning("Please enter a valid recipient email address above.")
-                else:
-                    try:
-                        smtp_user = _get_secret_safe("gmail", "username")
-                        smtp_pass = _get_secret_safe("gmail", "app_password")
-                        dispatch_pdf_report(
-                            recipient_email=recipient.strip(),
-                            city_name=location["name"],
-                            aqi_score=aqi_report["aqi"],
-                            pdf_bytes=pdf_bytes,
-                            smtp_user=smtp_user,
-                            smtp_password=smtp_pass,
-                            attachment_name=pdf_filename,
-                            local_timestamp=display_timestamp,
+            if not expected_pass:
+                st.warning("Certificate export is currently disabled (export passcode not configured in server secrets).")
+            elif not entered_pass:
+                st.caption("Protected module: Enter passcode to generate PDF certificate or dispatch via SMTP.")
+                st.page_link(
+                    "pages/1_Enterprise_8in1_Suite.py",
+                    label="Need access? Request Enterprise Passcode →",
+                    icon="🏢",
+                )
+            elif not hmac.compare_digest(entered_pass, expected_pass):
+                st.error("Incorrect passcode. Certificate export and email dispatch remain locked.")
+            else:
+                pdf_bytes = _cached_build_pdf(
+                    location=location,
+                    telemetry=telemetry,
+                    aqi_report=aqi_report,
+                    dispersion=dispersion,
+                    advisory_text=advisory_text,
+                    persona=persona,
+                )
+                city_prefix = next(iter(location["name"].split(","))).strip().replace(" ", "_")
+                tz_name = telemetry.get("timezone", "Asia/Kolkata")
+                try:
+                    local_now = datetime.now(ZoneInfo(tz_name))
+                except Exception:  # pylint: disable=broad-except
+                    local_now = datetime.now(ZoneInfo("Asia/Kolkata"))
+
+                tz_label = (
+                    "IST"
+                    if tz_name in ("Asia/Kolkata", "Asia/Calcutta")
+                    else (telemetry.get("timezone_abbr") or local_now.strftime("%Z"))
+                )
+                display_timestamp = f"{local_now.strftime('%d %b %Y, %I:%M %p')} {tz_label}"
+                file_timestamp = f"{local_now.strftime('%Y-%m-%d_%I-%M-%p')}_{tz_label}"
+                pdf_filename = f"AeroGuard_AQI_{city_prefix}_{file_timestamp}.pdf"
+
+                with st.container(border=True):
+                    recipient = st.text_input(
+                        "Recipient Email Address (for TLS SMTP Dispatch)",
+                        placeholder="citizen@example.com",
+                    )
+                    btn_col1, btn_col2 = st.columns(2)
+                    with btn_col1:
+                        st.download_button(
+                            label="⬇️ Download PDF Report",
+                            data=pdf_bytes,
+                            file_name=pdf_filename,
+                            mime="application/pdf",
+                            use_container_width=True,
                         )
-                        st.success(f"Certificate dispatched to {recipient.strip()}!")
-                    except Exception as mail_err:  # pylint: disable=broad-except
-                        st.error(f"Email dispatch unavailable: {mail_err}")
+                    with btn_col2:
+                        send_clicked = st.button("📧 Email PDF Report", use_container_width=True)
+
+                    if send_clicked:
+                        if not recipient.strip():
+                            st.warning("Please enter a valid recipient email address above.")
+                        else:
+                            try:
+                                smtp_user = _get_secret_safe("gmail", "username")
+                                smtp_pass = _get_secret_safe("gmail", "app_password")
+                                dispatch_pdf_report(
+                                    recipient_email=recipient.strip(),
+                                    city_name=location["name"],
+                                    aqi_score=aqi_report["aqi"],
+                                    pdf_bytes=pdf_bytes,
+                                    smtp_user=smtp_user,
+                                    smtp_password=smtp_pass,
+                                    attachment_name=pdf_filename,
+                                    local_timestamp=display_timestamp,
+                                )
+                                st.success(f"Certificate dispatched to {recipient.strip()}!")
+                            except Exception as mail_err:  # pylint: disable=broad-except
+                                st.error(f"Email dispatch unavailable: {mail_err}")
 
 except Exception as exc:  # pylint: disable=broad-except
     st.error(f"Unable to process air quality query: {exc}")
