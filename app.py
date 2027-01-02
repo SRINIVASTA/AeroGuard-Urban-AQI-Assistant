@@ -75,6 +75,7 @@ def _cached_build_pdf(
         persona=persona,
     )
 
+
 def _get_secret_safe(section: str, key: str) -> str:
     """Safely reads Streamlit secrets without crashing when secrets.toml is absent."""
     try:
@@ -96,10 +97,21 @@ st.caption(
     "Click Anywhere on the Global Map, Search Any City, or Enter Exact Coordinates for Live Copernicus CAMS Telemetry & AI Advisories"
 )
 
-st.info(
-    "🏢 **Need automated daily compliance PDFs for your factory, construction site, or any project location?** Get scheduled **8:00 AM IST** email reports with an **8-in-1 geospatial suite** covering Air Quality, Groundwater Feasibility, Solar Potential, Flood Risk, Cyclone Watch, Agriculture Advisory, Minerals Screening, and Carbon Sustainability—complete with **multi-site monitoring**. **Request AeroGuard Enterprise Access →** ** "
-    "[Request AeroGuard Enterprise Access →](https://forms.gle/WoRj89wKQfdAgi7WA)"
-)
+with st.expander(
+    "🏢 AeroGuard & TerraScope 8-in-1 Enterprise Suite (Scheduled 8:00 AM IST Reports & Multi-Site Audit)",
+    expanded=False,
+):
+    st.markdown(
+        "Need automated daily compliance PDFs for your factory, construction site, or project location? "
+        "Get scheduled **8:00 AM IST** email reports with an **8-in-1 geospatial suite** covering Air Quality, "
+        "Groundwater Feasibility, Solar Potential, Flood Risk, Cyclone Watch, Agriculture Advisory, Minerals Screening, "
+        "and Carbon Sustainability—complete with **multi-site monitoring**."
+    )
+    st.page_link(
+        "pages/1_Enterprise_8in1_Suite.py",
+        label="Explore 8-in-1 Suite & Request Enterprise Access →",
+        icon="🚀",
+    )
 
 with st.sidebar:
     st.header("🌍 Live Global Target")
@@ -165,6 +177,17 @@ with st.sidebar:
     if st.button("🔄 Refresh Live Telemetry", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
+
+    st.divider()
+    with st.expander("🌍 8-in-1 Enterprise Suite", expanded=False):
+        st.caption("Scheduled 8:00 AM IST reports & 8-domain geospatial intelligence.")
+        st.page_link(
+            "pages/1_Enterprise_8in1_Suite.py",
+            label="Explore 8-in-1 Suite →",
+            icon="🏢",
+            use_container_width=True,
+        )
+
 try:
     with st.spinner("Resolving live coordinates and ingesting real-time satellite telemetry..."):
         if st.session_state["clicked_coords"] is not None:
