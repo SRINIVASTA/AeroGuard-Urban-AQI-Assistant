@@ -146,10 +146,18 @@ app_password = "your-16-char-app-password"
 ```bash
 streamlit run app.py
 ```
-
 Open your browser and navigate to `http://localhost:8501` — or try the live hosted version on [Streamlit Community Cloud](https://aeroguard-urban-aqi-assistant-6r4wbwobm4b3qwgmxzbxsc.streamlit.app/).
 
+## 🏢 Enterprise Edition: AeroGuard & TerraScope (8-in-1 Suite)
+
+Need automated daily compliance PDFs or multi-domain geospatial screening beyond urban air quality? We offer the **AeroGuard & TerraScope Operational Execution Console**—a unified **8-in-1 Multi-Domain Satellite Telemetry & Geospatial Intelligence Framework** built for factories, construction sites, infrastructure planners, and environmental consultants.
+
+* **8 Integrated Intelligence Domains:** Air Quality & Urban Stagnation, Groundwater & Borewell Feasibility, Solar Rooftop Potential (NASA POWER), Flood & Terrain Risk (90m DEM), Cyclone Wind & Barometric Pressure Watch (NOAA GFS), Agriculture & Micro-Climate Advisory (ERA5-Land), Minerals/Oil & Sedimentary Basin Screening (Macrostrat), and Carbon & Sustainability Control Center.
+* **Enterprise Automation:** Scheduled **8:00 AM IST** daily compliance PDF delivery, All-in-One 8-Domain Master Site Dossiers, multi-site batch ZIP exports, and strict offshore/marine boundary validation.
+* **Request Access & Sample Dossier:** [Submit Enterprise Access Form →](https://forms.gle)
+
 ## License
+
 Distributed under the [MIT License](LICENSE).
 
 ## Disclaimer
