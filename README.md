@@ -84,8 +84,6 @@ AeroGuard-Urban-AQI-Assistant/
 ├── src/
 │   ├── __init__.py                    # Core package initializer
 │   ├── ui_theme.py                    # Global dark CSS & branded sticky footer
-├── src/
-│   ├── __init__.py                    # Core package initializer
 │   ├── telemetry_ingestor.py          # 5-point CAMS fetcher + OSM micro-downscaler
 │   ├── dispersion_analyzer.py         # CPCB AQI calculator & ventilation risk engine
 │   ├── gemini_advisor.py              # gemini-3.5-flash-lite & deterministic persona advisor
