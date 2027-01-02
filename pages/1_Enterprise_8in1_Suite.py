@@ -1,10 +1,13 @@
 import streamlit as st
+from src.ui_theme import inject_app_css, render_brand_footer
+
 
 st.set_page_config(
     page_title="AeroGuard & TerraScope | 8-in-1 Enterprise Suite",
     page_icon="🏢",
     layout="wide"
 )
+inject_app_css()
 
 st.sidebar.image("assets/aero logo.png", use_container_width=True)
 st.sidebar.page_link(
@@ -92,3 +95,6 @@ with btn4:
         "https://srinivasta.github.io",
         use_container_width=True
     )
+
+render_brand_footer()
+
