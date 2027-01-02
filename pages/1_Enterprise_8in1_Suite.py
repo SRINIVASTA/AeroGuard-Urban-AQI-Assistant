@@ -10,10 +10,18 @@ st.sidebar.image("assets/aero logo.png", use_container_width=True)
 st.sidebar.page_link(
     "app.py",
     label="← Back to Live AQI Console",
-    use_container_width=True
+    icon="🌬️",
+    use_container_width=True,
 )
 st.sidebar.divider()
 st.sidebar.caption("Built by **Appala Srinivas Tanakala**\n\nTanakala AI Solutions • Visakhapatnam")
+
+# Top Back Link in Main Area (visible even when sidebar is collapsed)
+st.page_link(
+    "app.py",
+    label="← Back to Live AQI Console",
+    icon="🌬️",
+)
 
 st.title("🏢 AeroGuard & TerraScope — 8-in-1 Enterprise Suite")
 st.subheader("Automated Daily Compliance PDFs & Multi-Domain Geospatial Intelligence")
