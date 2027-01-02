@@ -17,6 +17,7 @@ from src.dispersion_analyzer import compute_cpcb_aqi, analyze_dispersion
 from src.gemini_advisor import generate_persona_advisory
 from src.pdf_reporter import build_aqi_certificate
 from src.alert_dispatcher import dispatch_pdf_report
+from src.ui_theme import inject_app_css, render_brand_footer
 
 
 st.set_page_config(
@@ -24,6 +25,7 @@ st.set_page_config(
     page_icon="🌬️",
     layout="wide",
 )
+inject_app_css()
 
 # 1. Log every new visitor session (IST timestamp + traffic source)
 if "visit_logged" not in st.session_state:
@@ -389,3 +391,6 @@ try:
 
 except Exception as exc:  # pylint: disable=broad-except
     st.error(f"Unable to process air quality query: {exc}")
+
+render_brand_footer()
+
