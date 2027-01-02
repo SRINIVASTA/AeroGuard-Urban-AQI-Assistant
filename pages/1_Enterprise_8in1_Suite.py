@@ -54,26 +54,33 @@ st.divider()
 
 st.markdown("### 📩 Request AeroGuard Enterprise Access")
 st.write(
-    "Connect directly with **Appala Srinivas Tanakala (Tanakala AI Solutions)** to schedule a live walkthrough, "
-    "request custom site onboarding, or inquire about enterprise licensing:"
+    "Submit the Enterprise Access Form or connect directly with **Appala Srinivas Tanakala (Tanakala AI Solutions)** "
+    "to schedule a live walkthrough, request custom site onboarding, or inquire about enterprise licensing:"
 )
 
-btn1, btn2, btn3 = st.columns(3)
+btn1, btn2, btn3, btn4 = st.columns(4)
 with btn1:
+    st.link_button(
+        "📝 Enterprise Access Form",
+        "https://forms.gle/WoRj89wKQfdAgi7WA",
+        type="primary",
+        use_container_width=True
+    )
+with btn2:
     st.link_button(
         "✉️ Email Enterprise Inquiry",
         "mailto:tasrinivass@gmail.com",
         use_container_width=True
     )
-with btn2:
-    st.link_button(
-        "💼 Connect on LinkedIn",
-        "https://www.linkedin.com/in/srinivas-t-a-557637119/",
-        use_container_width=True
-    )
 with btn3:
     st.link_button(
-        "🌐 Explore Portfolio & AI Solutions",
-        "https://srinivasta.github.io/",
+        "💼 Connect on LinkedIn",
+        "https://linkedin.com",
+        use_container_width=True
+    )
+with btn4:
+    st.link_button(
+        "🌐 Explore AI Portfolio",
+        "https://github.io",
         use_container_width=True
     )
