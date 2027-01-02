@@ -109,7 +109,7 @@ def render_brand_footer() -> None:
         <span class="footer-separator">|</span>
         <a href="https://www.linkedin.com/in/srinivas-t-a-557637119/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <span class="footer-separator">•</span>
-        <a href="https://github.io" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <a href="https://srinivasta.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a>
         <span class="footer-separator">•</span>
         <a href="mailto:tasrinivass@gmail.com">Email</a>
         <span class="footer-disclaimer">🛰️ Satellite &amp; Atmospheric Screening Tool (Copernicus CAMS + 1.5 km OSM Downscaling) — For public awareness &amp; research; verify regulatory/clinical decisions with certified CPCB/SPCB stations.</span>
