@@ -83,12 +83,12 @@ with btn2:
 with btn3:
     st.link_button(
         "💼 Connect on LinkedIn",
-        "https://linkedin.com",
+        "https://www.linkedin.com/in/srinivas-t-a-557637119/",
         use_container_width=True
     )
 with btn4:
     st.link_button(
         "🌐 Explore AI Portfolio",
-        "https://github.io",
+        "https://srinivasta.github.io",
         use_container_width=True
     )
