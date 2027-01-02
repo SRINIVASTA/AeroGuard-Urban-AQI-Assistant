@@ -22,7 +22,8 @@ Built and maintained by [@SRINIVASTA](https://github.com/SRINIVASTA), this repos
 | `src/gemini_advisor.py` | Gen AI health & operational advisory engine powered by `gemini-3.5-flash-lite` (with automatic offline deterministic fallback) tailored across four citizen and municipal personas. |
 | `src/pdf_reporter.py` | Single-page enterprise FPDF2 certificate generator that dynamically stitches Esri World Street Map tiles (`Pillow`), draws a red target pin, stamps local country/IST timestamps, and compiles CPCB telemetry tables. |
 | `src/alert_dispatcher.py` | Encrypted TLS SMTP (`smtp.gmail.com`) report dispatcher for automated local-timestamped PDF certificate delivery. |
-
+| `src/ui_theme.py` | Custom dark-mode CSS styling (`#0b0f19`) and branded Tanakala AI Solutions sticky footer. |
+| `pages/1_Enterprise_8in1_Suite.py` | Dedicated multi-page leaf showcasing the 8-in-1 AeroGuard & TerraScope Enterprise Suite and onboarding links. |
 ### Architecture & Workflow
 
 ```mermaid
@@ -78,6 +79,11 @@ AeroGuard-Urban-AQI-Assistant/
 │       └── pytest.yml                 # Automated Pytest CI verification workflow
 ├── config/
 │   └── aqi_thresholds.json            # CPCB National AQI breakpoints & health rules
+├── pages/
+│   └── 1_Enterprise_8in1_Suite.py     # 8-in-1 AeroGuard & TerraScope Enterprise showcase leaf
+├── src/
+│   ├── __init__.py                    # Core package initializer
+│   ├── ui_theme.py                    # Global dark CSS & branded sticky footer
 ├── src/
 │   ├── __init__.py                    # Core package initializer
 │   ├── telemetry_ingestor.py          # 5-point CAMS fetcher + OSM micro-downscaler
@@ -128,20 +134,8 @@ pip install -r requirements.txt
 pytest -v
 ```
 
-### 4. (Optional) Configure Streamlit Secrets
 
-Create `.streamlit/secrets.toml` locally if you wish to pre-configure Gemini AI or Gmail TLS SMTP dispatch (both remain optional at runtime):
-
-```toml
-[gemini]
-api_key = "your_gemini_api_key_here"
-
-[gmail]
-username = "your-email@gmail.com"
-app_password = "your-16-char-app-password"
-```
-
-### 5. Launch the application
+### 4. Launch the application
 
 ```bash
 streamlit run app.py
@@ -154,7 +148,7 @@ Need automated daily compliance PDFs or multi-domain geospatial screening beyond
 
 * **8 Integrated Intelligence Domains:** Air Quality & Urban Stagnation, Groundwater & Borewell Feasibility, Solar Rooftop Potential (NASA POWER), Flood & Terrain Risk (90m DEM), Cyclone Wind & Barometric Pressure Watch (NOAA GFS), Agriculture & Micro-Climate Advisory (ERA5-Land), Minerals/Oil & Sedimentary Basin Screening (Macrostrat), and Carbon & Sustainability Control Center.
 * **Enterprise Automation:** Scheduled **8:00 AM IST** daily compliance PDF delivery, All-in-One 8-Domain Master Site Dossiers, multi-site batch ZIP exports, and strict offshore/marine boundary validation.
-* **Request Access & Sample Dossier:** [Submit Enterprise Access Form →](https://forms.gle)
+* **Request Access & Sample Dossier:** [Submit Enterprise Access Form →](https://forms.gle/WoRj89wKQfdAgi7WA)
 
 ## License
 
